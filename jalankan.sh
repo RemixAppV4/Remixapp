@@ -10,7 +10,7 @@ fi
 
 if [ ! -d "node_modules" ]; then
   echo "Menginstal dependensi pertama kali..."
-  npm install --no-audit --no-fund
+  npm install --legacy-peer-deps --no-audit --no-fund
 fi
 
 echo "Menjalankan InventaApp di http://localhost:3000 ..."

@@ -12,7 +12,7 @@ if errorlevel 1 (
 
 if not exist "node_modules" (
   echo Menginstal dependensi pertama kali... Mohon tunggu sebentar.
-  call npm install --no-audit --no-fund
+  call npm install --legacy-peer-deps --no-audit --no-fund
   if errorlevel 1 (
     echo [ERROR] Gagal menginstal dependensi.
     pause
