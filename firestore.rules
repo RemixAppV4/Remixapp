@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /user_invites/{inviteId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /primary_admins/{adminId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /app_settings/{settingId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /inventory_items/{itemId} {
+      allow read, write: if isSignedIn();
+      
+      match /history/{historyId} {
+        allow read, write: if isSignedIn();
+      }
+    }
+
+    match /inventory_activity_logs/{logId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /inventory_statuses/{statusId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /inventory_categories/{categoryId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /notifikasi/{notifId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /itemMovements/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /movement_locations/{locId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /movement_configs/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /movement_transactions/{txId} {
+      allow read, write: if isSignedIn();
+
+      match /photos/{photoId} {
+        allow read, write: if isSignedIn();
+      }
+    }
+
+    match /movement_history/{historyId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /movement_notifications/{notifId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /movement_audit_logs/{logId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /{document=**} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}
